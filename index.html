@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamento Módulo Protocolo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #4a7c59 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-weight: 300;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #4a7c59 0%, #5d8a6b 100%);
+            color: white;
+            padding: 20px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .section-header:hover::before {
+            left: 100%;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #5d8a6b 0%, #4a7c59 100%);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: #ffd700;
+            color: #333;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: #ffd700;
+        }
+
+        .section.collapsed .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            max-height: 1000px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .section.collapsed .section-content {
+            max-height: 0;
+            padding: 0 30px;
+        }
+
+        .subsection {
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 4px solid #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .subsection:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateX(5px);
+        }
+
+        .subsection h3 {
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .subsection p, .subsection li {
+            font-weight: 300;
+            color: #eee;
+            margin-bottom: 8px;
+        }
+
+        .subsection ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .subsection li {
+            margin-bottom: 5px;
+        }
+
+        .path {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: 400;
+            color: #ccc;
+            display: inline-block;
+            margin: 5px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .main-sections {
+            display: grid;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .emission-section {
+            background: linear-gradient(135deg, rgba(77, 124, 89, 0.1), rgba(255, 215, 0, 0.1));
+            border: 2px solid rgba(77, 124, 89, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+        }
+
+        .emission-section h2 {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .method-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .method-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .method-card h3 {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-icon {
+            background: #ffd700;
+            color: #333;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-header {
+                padding: 15px 20px;
+            }
+            
+            .section-content {
+                padding: 20px;
+            }
+            
+            .section.collapsed .section-content {
+                padding: 0 20px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header fade-in">
+            <h1>Treinamento Módulo Protocolo</h1>
+            <p>Guia completo para configuração e uso do sistema de protocolos</p>
+        </div>
+
+        <div class="section fade-in">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="step-number">1</div>
+                    <span>Configuração dos Parâmetros</span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Controle/Parâmetros</h3>
+                    <p>Configure os parâmetros básicos do sistema:</p>
+                    <ul>
+                        <li>Informar a <span class="highlight">empresa do Escritório</span></li>
+                        <li>Marcar as opções de emissão:
+                            <ul>
+                                <li>Se vai emitir o protocolo em tela</li>
+                                <li>Se vai emitir o comprovante de recebimento do protocolo na tela</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="path">//Controle/Parâmetros</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section fade-in">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="step-number">2</div>
+                    <span>Cadastrar os Itens do Protocolo</span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Arquivo/Itens</h3>
+                    <p>Corresponde ao que será entregue ao cliente mediante o protocolo:</p>
+                    <ul>
+                        <li>Informar o <span class="highlight">tipo do item</span> - "Se trata de um imposto ou não"</li>
+                        <li>Informar se o item entregue ao cliente deve <span class="highlight">retornar a posteriori</span> ao escritório</li>
+                    </ul>
+                    <div class="path">//Arquivo/Itens</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section fade-in">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="step-number">3</div>
+                    <span>Verificar o Cadastro de Clientes</span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Arquivos/Clientes</h3>
+                    <p>Corresponde aos clientes cadastrados em <span class="highlight">Controle/Empresas</span></p>
+                    <div class="path">//Arquivos/Clientes</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section fade-in">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="step-number">4</div>
+                    <span>Cadastrar os Funcionários do Escritório</span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Arquivos/Funcionários</h3>
+                    <p>Cadastre os funcionários responsáveis pelos protocolos:</p>
+                    <ul>
+                        <li>Informar o <span class="highlight">nome do Funcionário</span></li>
+                        <li>Informar seu <span class="highlight">usuário para acesso ao Domínio</span></li>
+                    </ul>
+                    <div class="path">//Arquivos/Funcionários</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section fade-in">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="step-number">5</div>
+                    <span>Cadastrar os Clientes Eventuais</span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Arquivos/Clientes Eventuais</h3>
+                    <p>Informar os <span class="highlight">dados destes clientes</span> para atendimentos esporádicos</p>
+                    <div class="path">//Arquivos/Clientes Eventuais</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section fade-in">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="step-number">6</div>
+                    <span>Cadastrar Observações</span>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="section-content">
+                <div class="subsection">
+                    <h3>Arquivos/Observações</h3>
+                    <p>Cadastre observações para <span class="highlight">otimizar o preenchimento do protocolo</span></p>
+                    <div class="path">//Arquivos/Observações</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-sections">
+            <div class="emission-section fade-in">
+                <h2>📋 Emissão de Protocolos</h2>
+                
+                <div class="method-card">
+                    <h3><div class="method-icon">1</div>Individual</h3>
+                    <p>Nesta rotina, imprime e grava protocolo por cliente individualmente</p>
+                    <div class="subsection">
+                        <div class="path">//processos/emissão individual de protocolos</div>
+                        <ul>
+                            <li>Informar a <span class="highlight">competência da geração</span> do protocolo</li>
+                            <li>Informar o <span class="highlight">funcionário responsável</span> pela emissão e controle</li>
+                            <li>Informar se trata de cliente <span class="highlight">"Normal" ou "Eventual"</span></li>
+                            <li>Se for cliente "Normal", informar para qual cliente será gerado</li>
+                            <li>Informar o <span class="highlight">destinatário do protocolo</span> no cliente</li>
+                            <li>Informar a Observação... <button class="button">gravar</button></li>
+                        </ul>
+                        <p><strong>OBS:</strong> Se nos parâmetros estiver selecionada a opção para emitir o comprovante, ao gravar o protocolo ele será apresentado na tela para impressão</p>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3><div class="method-icon">∞</div>Em Lote</h3>
+                    <p>Gerar protocolos para vários clientes em uma só vez</p>
+                    <div class="subsection">
+                        <div class="path">//processos/emissão em grupo de protocolos</div>
+                        <ul>
+                            <li>Incluir os <span class="highlight">itens dos protocolos</span></li>
+                            <li>Clicar no botão <button class="button">clientes</button></li>
+                            <li>Selecionar todos os clientes para os quais serão gerados os protocolos de uma só vez</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emission-section fade-in">
+                <h2>↩️ Registrar Retorno de Protocolos</h2>
+                
+                <div class="method-card">
+                    <h3><div class="method-icon">1</div>Individual</h3>
+                    <div class="subsection">
+                        <div class="path">//processos/retorno individual de protocolos</div>
+                        <ul>
+                            <li>Selecionar o <span class="highlight">protocolo retornado</span> do cliente</li>
+                            <li>Clicar em <button class="button">BAIXAR</button></li>
+                            <li>Selecionar os <span class="highlight">itens retornados</span> por este protocolo</li>
+                            <li>Informar a <span class="highlight">data do retorno</span> "Data da baixa"</li>
+                            <li>Selecionar quem <span class="highlight">recebeu este protocolo</span> no Escritório</li>
+                            <li><button class="button">Gravar</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3><div class="method-icon">∞</div>Em Lote</h3>
+                    <div class="subsection">
+                        <div class="path">//processos/retorno em grupo de protocolos</div>
+                        <ul>
+                            <li>Selecionar os <span class="highlight">protocolos pendentes</span></li>
+                            <li>Clicar em <button class="button">BAIXAR</button></li>
+                            <li>Informar a <span class="highlight">data da baixa em lote</span> destes protocolos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emission-section fade-in">
+                <h2>🔧 Manutenção de Protocolos</h2>
+                
+                <div class="method-card">
+                    <h3><div class="method-icon">✏️</div>Alterar ou Excluir Protocolos</h3>
+                    <div class="subsection">
+                        <div class="path">//processos/manutenção de protocolos</div>
+                        <ul>
+                            <li>Consegue <span class="highlight">editar protocolos</span> selecionados</li>
+                            <li>Consegue <span class="highlight">excluir protocolos</span> selecionados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('collapsed');
+            
+            // Smooth animation
+            const content = section.querySelector('.section-content');
+            if (section.classList.contains('collapsed')) {
+                content.style.maxHeight = '0px';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+
+        // Initialize all sections as expanded
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                const content = section.querySelector('.section-content');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            });
+
+            // Add staggered animation to sections
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
